@@ -66,6 +66,9 @@ jobs:
       - name: Run unit and deployment tests
         run: docker run --rm influence-server:unittest
 
+      - name: Run private-data security tests
+        run: docker run --rm influence-server:unittest npm run test:private-data
+
   build:
     name: Build image
     needs: validate
