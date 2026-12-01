@@ -351,3 +351,38 @@ Client flow:
   - influence-eventauditor - run every 10 minutes
   - influence-agreementauditor - run daily
 - influence-tools: a maintenance image running `node` as the default command used to execute initialization scripts
+
+
+### Inventory v2 indexing
+
+The inventory release uses SDK 2.9.0-rc.3. Entity and search responses include
+`InventoryLogistics` (one record per slot), `LogisticsProducts` (per slot/product),
+and crew `PendingFood`. These are chain-derived summaries; add incoming and escrow
+mass/volume to actual inventory with the SDK's `Logistics.getProjectedOccupancy`.
+Do not add legacy reservations again or treat forecasts as spendable contents.
+Food calculations must use `Logistics.getEffectiveLastFed` with the pending-food
+record until its `effectiveAt` timestamp.
+
+Order, Processor and Extractor documents expose `accountingVersion: 2` after an
+`InventoryAccountingMarked` event. An absent value denotes legacy accounting.
+This is derived index metadata for the existing packed bit, not a new on-chain
+component. Marker provenance is retained separately from the full state-event
+cursor so replaying or replacing a component does not discard its accounting mode.
+Delivery accounting remains determined by the global activation flag and inclusive
+Delivery ID cutoff, available through the existing constants API.
+
+Active deliveries expose `receivingAt` and `receivingSlot`: a RETURNING delivery
+(status 5) is received at its origin. Original chain endpoints are preserved.
+Completed transfers omit those active-receipt fields; completion activities record
+the actual destination. Starting a return resolves the outward activity and removes
+its pending notification. Receiving the returned goods resolves the return activity.
+`DeliveryDumped` continues to mean irreversible destruction; no delivery, debris or
+orbital-storage credit is created.
+
+Search changes are additive for building, ship, crew, order and delivery mappings.
+Apply those mappings before starting the updated indexing workers and reindex
+those entity types when upgrading the cache; enable inventory v2 only after the
+application integration is ready. Ingestion must include the activation constants, logistics
+components and accounting markers from the activation block onward; retain existing
+legacy state. Prospecting configuration and private-data retention settings are
+unchanged. Operator commands belong in an ignored temporary directory, not here.

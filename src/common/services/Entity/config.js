@@ -2,6 +2,7 @@ const { Entity } = require('@influenceth/sdk');
 const { castArray, compact } = require('lodash');
 
 const componentConfig = {
+  BuildingModule: { isArray: true, name: 'InstalledModules' },
   ContractAgreement: { isArray: true, name: 'ContractAgreements' },
   ContractPolicy: { isArray: true, name: 'ContractPolicies' },
   Delivery: {
@@ -13,6 +14,8 @@ const componentConfig = {
   DryDock: { isArray: true, name: 'DryDocks' },
   Extractor: { isArray: true, name: 'Extractors' },
   Inventory: { isArray: true, name: 'Inventories' },
+  InventoryLogistics: { isArray: true },
+  LogisticsProduct: { isArray: true, name: 'LogisticsProducts' },
   // Authorization requires complete collections, including notice periods and revoked agreements.
   PrepaidAgreement: { isArray: true, name: 'PrepaidAgreements' },
   PrepaidAgreementAuction: { isArray: false },
@@ -46,6 +49,9 @@ const config = {
   Building: {
     components: [
       'Building',
+      'BuildingModules',
+      'BuildingModule',
+      'ModuleInstallation',
       'ContractAgreement',
       'ContractPolicy',
       'Control',
@@ -55,6 +61,8 @@ const config = {
       'Extractor',
       'ExtractorSlots',
       'Inventory',
+      'InventoryLogistics',
+      'LogisticsProduct',
       'Location',
       'Name',
       'PrepaidAgreement',
@@ -71,8 +79,11 @@ const config = {
   Crew: {
     components: [
       'Crew',
+      'PendingFood',
       'Location',
       'Inventory',
+      'InventoryLogistics',
+      'LogisticsProduct',
       'Name',
       'Nft',
       'Ship',
@@ -127,6 +138,8 @@ const config = {
       'ContractPolicy',
       'Control',
       'Inventory',
+      'InventoryLogistics',
+      'LogisticsProduct',
       'Location',
       'Name',
       'Nft',

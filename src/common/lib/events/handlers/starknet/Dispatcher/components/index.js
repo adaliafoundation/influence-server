@@ -1,3 +1,6 @@
+const buildingModules = require('./BuildingModules');
+const inventoryLogistics = require('./InventoryLogistics');
+const prospecting = require('./Prospecting');
 const ComponentUpdatedMission = require('./Mission');
 const ComponentUpdatedAsteroidSale = require('./AsteroidSale');
 const ComponentUpdatedBuilding = require('./Building');
@@ -37,7 +40,9 @@ const ComponentUpdatedPrepaidPolicy = require('./policies/Prepaid');
 const ComponentUpdatedUnique = require('./Unique');
 
 module.exports = {
-  ...require('./Prospecting'),
+  ...buildingModules,
+  ...inventoryLogistics,
+  ...prospecting,
   ComponentUpdatedMission,
   ComponentUpdatedAsteroidSale,
   ComponentUpdatedBuilding,

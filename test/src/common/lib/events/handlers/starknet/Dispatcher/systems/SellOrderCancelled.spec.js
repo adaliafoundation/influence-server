@@ -57,7 +57,9 @@ describe('SellOrderCancelled Handler', function () {
 
       await handler.processEvent();
 
-      expect(handler.messages.map(({ to }) => to)).to.have.members(['Crew::1', 'Crew::2', 'Asteroid::10', 'Asteroid::20']);
+      expect(handler.messages.map(({ to }) => to)).to.have.members([
+        'Crew::1', 'Crew::2', 'Asteroid::10', 'Asteroid::20'
+      ]);
     });
 
     it('should notify a shared asteroid only once', async function () {

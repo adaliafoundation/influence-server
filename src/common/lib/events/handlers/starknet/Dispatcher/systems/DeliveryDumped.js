@@ -40,7 +40,6 @@ class Handler extends StarknetBaseHandler {
       data,
       entities: [callerCrew, origin],
       event: this.eventDoc,
-      hashKeys: ['name', 'returnValues.delivery.id'],
       unresolvedFor: []
     });
 
@@ -50,7 +49,7 @@ class Handler extends StarknetBaseHandler {
 
     // add WS messages
     this.addCrewRoomMessage(callerCrew);
-    if (originAsteroidEntity.value) this.addAsteroidRoomMessage(originAsteroidEntity.value);
+    if (originAsteroidEntity) this.addAsteroidRoomMessage(originAsteroidEntity);
   }
 
   static transformEventData(event) {

@@ -17,6 +17,7 @@ class Handler extends BaseHandler {
       component: 'Extractor',
       event: this.eventDoc,
       data: { ...this.eventDoc.returnValues },
+      preserveEventFields: [{ field: 'accountingVersion', eventField: 'accountingEvent' }],
       replace: true
     });
 

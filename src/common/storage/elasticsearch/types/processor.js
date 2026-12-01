@@ -2,6 +2,7 @@ const entity = require('./entity');
 
 module.exports = {
   properties: {
+    accountingVersion: { type: 'byte' },
     destination: entity,
     destinationSlot: { type: 'byte' },
     finishTime: { type: 'date' },

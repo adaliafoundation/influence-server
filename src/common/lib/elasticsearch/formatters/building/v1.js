@@ -3,6 +3,9 @@ const { ComponentService, EntityService, LotService } = require('@common/service
 
 const components = [
   'Building',
+  'BuildingModules',
+  'BuildingModule',
+  'ModuleInstallation',
   'ContractAgreement',
   'ContractPolicy',
   'Control',
@@ -10,7 +13,10 @@ const components = [
   'DryDock',
   'Exchange',
   'Extractor',
+  'ExtractorSlots',
   'Inventory',
+  'InventoryLogistics',
+  'LogisticsProduct',
   'Location',
   'Name',
   'PrepaidAgreement',

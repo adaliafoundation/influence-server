@@ -123,7 +123,7 @@ class EntityService {
     const attachComponents = EntityConfig.getByLabel(_label, components);
     attachComponents.components.reduce((acc1, compConfig) => {
       const compName = compConfig.component;
-      const pipeline = [{ $project: { _id: 0, __v: 0, entities: 0, event: 0 } }];
+      const pipeline = [{ $project: { _id: 0, __v: 0, entities: 0, event: 0, accountingEvent: 0 } }];
 
       // add additional fiilter(s)
       if (isFunction(compConfig.filter)) {
@@ -146,7 +146,7 @@ class EntityService {
               pipeline: [{ $project: { entity: false, event: false, _id: false, __v: false, entities: false } }]
             }
           });
-          pipelineAcc.push({ $project: { _id: 0, __v: 0, entities: 0, event: 0 } });
+          pipelineAcc.push({ $project: { _id: 0, __v: 0, entities: 0, event: 0, accountingEvent: 0 } });
           return pipelineAcc;
         }, pipeline);
       }

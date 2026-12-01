@@ -3,8 +3,11 @@ const { ComponentService, EntityService, NameComponentService } = require('@comm
 
 const components = [
   'Crew',
+  'PendingFood',
   'Location',
   'Inventory',
+  'InventoryLogistics',
+  'LogisticsProduct',
   'Name',
   'Nft',
   'Ship'

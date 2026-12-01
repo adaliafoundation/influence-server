@@ -2,10 +2,17 @@ const mongoose = require('mongoose');
 const { isNumber } = require('lodash');
 const moment = require('moment');
 const { getCrewToNotify } = require('@common/lib/notifications/utils');
+const ActivityService = require('../Activity');
 
 class ResolvableEventNotificationService {
   // seconds to add to the readyAt to determine when to notify
   static NOTIFY_BUFFER = 3_600; // 1 hour
+
+  static async resolveStartActivity(name, event, keys) {
+    const result = await ActivityService.resolveStartActivity(name, event, keys);
+    if (result.doc) await mongoose.model('Notification').deleteMany({ activity: result.doc._id });
+    return result;
+  }
 
   static async createOrUpdate({ activity, event, type }) {
     if (!(event instanceof mongoose.model('Event'))) throw new Error('event must be an instance of Event');
@@ -36,7 +43,7 @@ class ResolvableEventNotificationService {
         },
         notifyOn,
         recipients: {
-          entitities: recipients
+          entities: recipients
         }
       },
       { upsert: true, new: true }

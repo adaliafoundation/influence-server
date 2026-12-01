@@ -5,6 +5,8 @@ const { EntityHelper } = require('@common/storage/db/helpers');
 
 const schema = new Schema([
   ChainComponent, {
+    accountingVersion: { type: Number, enum: [2] },
+    accountingEvent: { type: Schema.Types.ObjectId, ref: 'Event', select: false },
     destination: { type: EntitySchema, set: EntityHelper.toEntity },
     destinationSlot: { type: Number },
     extractorType: { type: Number },

@@ -27,13 +27,17 @@ describe('Prospecting game indexing', function () {
   });
 
   for (const [version, improving] of [[0, false], [1, false], [1, true]]) {
-    it(`resolves an existing V${version} legacy ${improving ? 'improvement' : 'sample'} through its original finish event`, async function () {
+    it(`finishes an existing V${version} legacy ${improving ? 'improvement' : 'sample'}`, async function () {
       this._sandbox.stub(EntityService, 'getEntity').resolves(null);
       this._sandbox.stub(CrewmateService, 'findByCrew').resolves([]);
       this._sandbox.stub(CrewService, 'findStation').resolves(null);
       this._sandbox.stub(ResolvableEventNotificationService, 'createOrUpdate').resolves();
-      const base = { blockNumber: 10, blockHash: '0x123', transactionIndex: 1,
-        logIndex: 1, transactionHash: '0xabc', timestamp: 100 };
+      const base = { blockNumber: 10,
+        blockHash: '0x123',
+        transactionIndex: 1,
+        logIndex: 1,
+        transactionHash: '0xabc',
+        timestamp: 100 };
       const Start = version ? handlers.SamplingDepositStartedV1 : handlers.SamplingDepositStarted;
       const location = ['7', '99', '4', String(Lot.toId(1, 1)), '1'];
       const details = version ? [String(Number(improving)), '5', '3', '2'] : [];
@@ -44,7 +48,9 @@ describe('Prospecting game indexing', function () {
       expect(activity.unresolvedFor).to.have.lengthOf(1);
       const Finish = handlers.SamplingDepositFinished;
       const finish = await mongoose.model('Starknet').create(Finish.parseEvent({ ...base,
-        logIndex: 2, timestamp: 300, data: ['7', '99', '1000000', '9', '9', '0x123'] }));
+        logIndex: 2,
+        timestamp: 300,
+        data: ['7', '99', '1000000', '9', '9', '0x123'] }));
       await new Finish(finish).processEvent();
       expect((await mongoose.model('Activity').findById(activity._id)).unresolvedFor).to.equal(null);
       expect(await mongoose.model('ClaimComponent').countDocuments()).to.equal(0);

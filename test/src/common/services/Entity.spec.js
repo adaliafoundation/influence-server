@@ -100,8 +100,9 @@ describe('EntityService', function () {
       it('should load the default component data for an Building', async function () {
         const results = await EntityService.getEntities({ ...Entity.Building(1), format: false });
         expect(results[0]).to.have.keys([
-          'id', 'label', 'uuid', 'entity', 'Building', 'ContractAgreement', 'ContractPolicy', 'Control', 'Dock',
-          'DryDock', 'Exchange', 'Extractor', 'ExtractorSlots', 'Inventory', 'Location', 'Name', 'PrepaidAgreement', 'PrepaidPolicy',
+          'id', 'label', 'uuid', 'entity', 'Building', 'BuildingModules', 'BuildingModule', 'ModuleInstallation', 'ContractAgreement', 'ContractPolicy', 'Control', 'Dock',
+          'DryDock', 'Exchange', 'Extractor', 'ExtractorSlots', 'Inventory', 'InventoryLogistics',
+          'LogisticsProduct', 'Location', 'Name', 'PrepaidAgreement', 'PrepaidPolicy',
           'Processor', 'PublicPolicy', 'StarterPackBuildingFunding', 'Station', 'WhitelistAgreement',
           'WhitelistAccountAgreement'
         ]);
@@ -109,7 +110,8 @@ describe('EntityService', function () {
 
       it('should load the default component data for an Crew', async function () {
         const results = await EntityService.getEntities({ ...Entity.Crew(1), format: false });
-        expect(results[0]).to.have.keys(['uuid', 'id', 'label', 'entity', 'Crew', 'Location', 'Inventory', 'Name',
+        expect(results[0]).to.have.keys(['uuid', 'id', 'label', 'entity', 'Crew', 'PendingFood', 'Location',
+          'Inventory', 'InventoryLogistics', 'LogisticsProduct', 'Name',
           'Nft', 'Ship', 'StarterPack'
         ]);
       });
@@ -159,7 +161,8 @@ describe('EntityService', function () {
       it('should load the default component data for an Ship', async function () {
         const results = await EntityService.getEntities({ ...Entity.Ship(1), format: false });
         expect(results[0]).to.have.keys([
-          'id', 'label', 'uuid', 'entity', 'Control', 'ContractAgreement', 'ContractPolicy', 'Inventory', 'Location',
+          'id', 'label', 'uuid', 'entity', 'Control', 'ContractAgreement', 'ContractPolicy', 'Inventory',
+          'InventoryLogistics', 'LogisticsProduct', 'Location',
           'Name', 'Nft', 'PrepaidAgreement', 'PrepaidPolicy', 'PublicPolicy', 'Ship', 'Station',
           'WhitelistAgreement', 'WhitelistAccountAgreement'
         ]);
@@ -183,13 +186,14 @@ describe('EntityService', function () {
       it('should format the data correctly for an Building (format: true)', async function () {
         const results = await EntityService.getEntities({ ...Entity.Building(1), format: true });
         expect(results[0]).to.have.keys([
-          'id', 'label', 'uuid', 'Building', 'ContractAgreements', 'ContractPolicies', 'Control', 'Dock',
-          'DryDocks', 'Exchange', 'ExtractorSlots', 'Extractors', 'Inventories', 'Location', 'Name', 'PrepaidAgreements',
+          'id', 'label', 'uuid', 'Building', 'BuildingModules', 'InstalledModules', 'ModuleInstallation', 'ContractAgreements', 'ContractPolicies', 'Control', 'Dock',
+          'DryDocks', 'Exchange', 'ExtractorSlots', 'Extractors', 'Inventories', 'InventoryLogistics',
+          'LogisticsProducts', 'Location', 'Name', 'PrepaidAgreements',
           'PrepaidPolicies', 'Processors', 'PublicPolicies', 'StarterPackBuildingFunding', 'Station',
           'WhitelistAgreements', 'WhitelistAccountAgreements'
         ]);
 
-        ['ContractPolicies', 'DryDocks', 'Extractors', 'Inventories', 'PrepaidAgreements', 'PrepaidPolicies',
+        ['ContractPolicies', 'DryDocks', 'Extractors', 'Inventories', 'InstalledModules', 'PrepaidAgreements', 'PrepaidPolicies',
           'Processors', 'PublicPolicies', 'WhitelistAgreements', 'WhitelistAccountAgreements'].forEach((key) => {
           expect(results[0][key]).to.be.an('array');
         });
@@ -197,7 +201,8 @@ describe('EntityService', function () {
 
       it('should format the data correctly for an Crew (format: true)', async function () {
         const results = await EntityService.getEntities({ ...Entity.Crew(1), format: true });
-        expect(results[0]).to.have.keys(['uuid', 'id', 'label', 'Crew', 'Location', 'Inventories', 'Name',
+        expect(results[0]).to.have.keys(['uuid', 'id', 'label', 'Crew', 'PendingFood', 'Location', 'Inventories',
+          'InventoryLogistics', 'LogisticsProducts', 'Name',
           'Nft', 'Ship', 'StarterPack'
         ]);
       });
@@ -216,7 +221,8 @@ describe('EntityService', function () {
 
       it('should format the data correctly for an Deposit (format: true)', async function () {
         const results = await EntityService.getEntities({ ...Entity.Deposit(1), format: true });
-        expect(results[0]).to.have.keys(['id', 'label', 'uuid', 'Claim', 'Control', 'Deposit', 'Location', 'PrivateSale']);
+        expect(results[0]).to.have.keys(['id', 'label', 'uuid', 'Claim', 'Control', 'Deposit', 'Location',
+          'PrivateSale']);
       });
 
       it('should format the data correctly for an Lot (format: true)', async function () {
@@ -253,7 +259,8 @@ describe('EntityService', function () {
       it('should format the data correctly for an Ship (format: true)', async function () {
         const results = await EntityService.getEntities({ ...Entity.Ship(1), format: true });
         expect(results[0]).to.have.keys([
-          'id', 'label', 'uuid', 'Control', 'ContractAgreements', 'ContractPolicies', 'Inventories', 'Location',
+          'id', 'label', 'uuid', 'Control', 'ContractAgreements', 'ContractPolicies', 'Inventories',
+          'InventoryLogistics', 'LogisticsProducts', 'Location',
           'Name', 'Nft', 'PrepaidAgreements', 'PrepaidPolicies', 'PublicPolicies', 'Ship', 'Station',
           'WhitelistAgreements', 'WhitelistAccountAgreements'
         ]);

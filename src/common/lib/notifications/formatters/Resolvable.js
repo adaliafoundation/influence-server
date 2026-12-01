@@ -73,6 +73,18 @@ class ResolvableNotificationFormatter extends NotificationFormatter {
       //   break;
       // }
 
+      case 'DeliveryReturnStarted': {
+        const target = activity.data.destination;
+        const destination = entities.find((item) => item.label === target.label && item.id === target.id);
+        data = {
+          crewId: callerCrew.id,
+          body: `Cancelled delivery is now ready to be received at ${entityName(destination)}.`,
+          title: 'Returned Surface Transfer Ready',
+          url: entityLink(destination, { query: { crewId: callerCrew.id } })
+        };
+        break;
+      }
+
       case 'DeliverySent': {
         const firstProductId = returnValues.products[0].product;
         const otherProductsTally = returnValues.products.length - 1;
@@ -92,6 +104,7 @@ class ResolvableNotificationFormatter extends NotificationFormatter {
       }
 
       case 'MaterialProcessingStarted':
+      case 'MaterialProcessingStartedV2':
       case 'MaterialProcessingStartedV1': {
         const processor = entities.find((e) => e.label === Entity.IDS.BUILDING && e.id === returnValues.processor?.id);
         const processorType = Building.getType(processor?.Building?.buildingType)?.name || 'Processor';
@@ -183,6 +196,7 @@ class ResolvableNotificationFormatter extends NotificationFormatter {
       // }
 
       case 'ShipAssemblyStarted':
+      case 'ShipAssemblyStartedV2':
       case 'ShipAssemblyStartedV1': {
         const ship = entities.find((e) => e.label === Entity.IDS.SHIP);
         const shipType = Ship.TYPES[returnValues.shipType]?.name || 'Ship';

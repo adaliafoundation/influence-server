@@ -55,7 +55,7 @@ describe('BuyOrderCancelled Handler', function () {
     it('notifies a buyer cancelling their own order only once', async function () {
       const handler = new Handler(event);
       await handler.processEvent();
-      expect(handler.messages.map(({ to }) => to).filter(to => to === 'Crew::933')).to.have.lengthOf(1);
+      expect(handler.messages.map(({ to }) => to).filter((to) => to === 'Crew::933')).to.have.lengthOf(1);
     });
 
     it('should create an Activity Item correctly', async function () {
