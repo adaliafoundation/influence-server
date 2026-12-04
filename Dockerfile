@@ -12,7 +12,7 @@ RUN apt-get update \
     libc-bin=2.41-12+deb13u5 libc6=2.41-12+deb13u5 \
     libpcre2-8-0=10.46-1~deb13u3 \
     libsqlite3-0=3.46.1-7+deb13u2 \
-    libssl3t64=3.5.7-1~deb13u3 openssl-provider-legacy=3.5.7-1~deb13u3 \
+    libssl3t64=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 \
     perl-base=5.40.1-6+deb13u1 \
     zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
   && rm -rf /var/lib/apt/lists/*
