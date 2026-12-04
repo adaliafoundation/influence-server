@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Production dependencies and runtime share the same pinned OS/Node ABI.
-FROM node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf AS production-base
+FROM node:22.23.5-trixie-slim@sha256:f0960f8dc047f358e3fb428f36ccba21732194fa5f0cac849f401e63e62fb9e6 AS production-base
 WORKDIR /app
 ENV NODE_ENV=production
 # Security updates newer than the pinned upstream image; keep versions explicit.
@@ -9,10 +9,10 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     apt=3.0.4 libapt-pkg7.0=3.0.4 \
     gzip=1.13-1+deb13u1 \
-    libc-bin=2.41-12+deb13u4 libc6=2.41-12+deb13u4 \
+    libc-bin=2.41-12+deb13u5 libc6=2.41-12+deb13u5 \
     libpcre2-8-0=10.46-1~deb13u3 \
     libsqlite3-0=3.46.1-7+deb13u2 \
-    libssl3t64=3.5.7-1~deb13u3 openssl-provider-legacy=3.5.7-1~deb13u3 \
+    libssl3t64=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 \
     perl-base=5.40.1-6+deb13u1 \
     zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
   && rm -rf /var/lib/apt/lists/*
@@ -53,7 +53,7 @@ CMD ["node", "src/api/server.js"]
 ############################
 # Runtime image
 ############################
-FROM node:22.23.4-slim AS runtime
+FROM node:22.23.5-slim AS runtime
 
 ARG NODE_ENV=production
 ENV NODE_ENV=$NODE_ENV
