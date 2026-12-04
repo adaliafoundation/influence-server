@@ -7,12 +7,13 @@ const Components = require('@common/lib/events/handlers/starknet/Dispatcher/comp
 const Modules = require('@common/lib/events/handlers/starknet/Dispatcher/systems/BuildingModules');
 const Processing = require('@common/lib/events/handlers/starknet/Dispatcher/systems/MaterialProcessingStarted/v2');
 const Assembly = require('@common/lib/events/handlers/starknet/Dispatcher/systems/ShipAssemblyStarted/v2');
+const Inventory = require('@common/lib/events/handlers/starknet/Dispatcher/components/Inventory');
 
 const building = { label: 5, id: 301 };
 const crew = { label: 1, id: 51 };
 const packed = Entity.packEntity(building);
 const operation = '18446744073709551615';
-const installation = [operation, 1, 206, 1, 200, 100, 1, 2];
+const installation = [operation, 1, 206, 200, 100, 1, 2];
 const sources = [2, 5, 302, 2, 1, 1, 10, 5, 303, 2, 1, 1, 20];
 const raw = (values) => ({ data: values.map(String) });
 let sequence = 0;
@@ -40,20 +41,20 @@ describe('Modular building and multi-source indexing', function () {
   });
   afterEach(async function () {
     await this.utils.resetCollections(['BuildingModulesComponent', 'BuildingModuleComponent',
-      'ModuleInstallationComponent', 'Activity', 'Event', 'Entity']);
+      'ModuleInstallationComponent', 'InventoryComponent', 'Activity', 'Event', 'Entity']);
   });
   it('preserves u64 operation identities and rejects malformed components', function () {
     expect(decodeComponent('BuildingModules', raw([1, packed, 1, operation])).nonce).to.equal(operation);
-    expect(decodeComponent('BuildingModule', raw([2, packed, 2, 206, 1, 1])))
-      .to.deep.equal({ entity: building, slot: 2, moduleType: 206, recipeVersion: 1, virtual: true });
-    expect(() => decodeComponent('BuildingModule', raw([2, packed, 2, 206, 1, 2]))).to.throw('virtual');
+    expect(decodeComponent('BuildingModule', raw([2, packed, 2, 206, 1])))
+      .to.deep.equal({ entity: building, slot: 2, moduleType: 206, virtual: true });
+    expect(() => decodeComponent('BuildingModule', raw([2, packed, 2, 206, 2]))).to.throw('virtual');
     expect(() => decodeComponent('BuildingModules', raw([1, packed, 1]))).to.throw('payload');
     expect(() => decodeComponent('BuildingModules', raw([1, Entity.packEntity(crew), 1, 1]))).to.throw('building');
   });
   it('indexes installed and pending modules without losing operation precision', async function () {
     for (const [name, values] of [
       ['BuildingModules', [1, packed, 1, operation]],
-      ['BuildingModule', [2, packed, 1, 206, 1, 0]],
+      ['BuildingModule', [2, packed, 1, 206, 0]],
       ['ModuleInstallation', [1, packed, ...installation]]
     ]) {
       const Handler = Components[`ComponentUpdated${name}`];
@@ -96,6 +97,21 @@ describe('Modular building and multi-source indexing', function () {
     expect(assembly.sources.map((source) => source.inventory.id)).to.deep.equal([302, 303]);
     expect(assembly.dryDockSlot).to.equal(3);
   });
+  it('indexes locked module materials and their clearing through ordinary inventory events', async function () {
+    for (const payload of [
+      [2, packed, 18, 20, 0, 11, 11, 0, 0, 1, 213, 11, 0],
+      [2, packed, 18, 20, 0, 0, 0, 0, 0, 0, 0]
+    ]) {
+      const decoded = Inventory.transformEventData(raw(payload));
+      expect(decoded.inventoryType).to.equal(20);
+      expect(decoded.status).to.equal(0);
+      await new Inventory(await event('ComponentUpdated_Inventory', decoded)).processEvent();
+      const indexed = await ComponentService.findOneByEntity('Inventory', building, { filter: { slot: 18 } });
+      expect(indexed.contents).to.have.length(decoded.contents.length);
+      expect(indexed.mass).to.equal(decoded.mass);
+    }
+  });
+
   it('decodes ordinary recovery deliveries through the shared event ABI', function () {
     const delivery = decodeEvent('DeliverySent', raw([5, 301, 0, 1, 1, 75, 5, 302, 2, 9, 401, 200, 1, 51, 123]));
     expect(delivery.products).to.deep.equal([{ product: 1, amount: 75 }]);

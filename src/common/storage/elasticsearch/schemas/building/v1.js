@@ -32,10 +32,10 @@ const schema = {
       Building,
       BuildingModules: { properties: { version: { type: 'long' }, nonce: { type: 'keyword' } } },
       InstalledModules: { type: 'nested', properties: {
-        slot: { type: 'long' }, moduleType: { type: 'long' }, recipeVersion: { type: 'long' }, virtual: { type: 'boolean' }
+        slot: { type: 'long' }, moduleType: { type: 'long' }, virtual: { type: 'boolean' }
       } },
       ModuleInstallation: { properties: {
-        operationId: { type: 'keyword' }, slot: { type: 'long' }, moduleType: { type: 'long' }, recipeVersion: { type: 'long' },
+        operationId: { type: 'keyword' }, slot: { type: 'long' }, moduleType: { type: 'long' },
         finishTime: { type: 'long' }, arrivalTime: { type: 'long' }, asteroid: { type: 'long' }, lot: { type: 'long' }
       } },
       ContractAgreements: {

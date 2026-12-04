@@ -40,7 +40,7 @@
     "@chainsafe/libp2p-yamux": "8.0.1",
     "@elastic/elasticsearch": "8.19.2",
     "@influenceth/astro": "^0.2.5",
-    "@influenceth/sdk": "^2.9.0-rc.6",
+    "@influenceth/sdk": "^2.9.0-rc.7",
     "@keyv/mongo": "^2.1.8",
     "@keyv/redis": "2.5.7",
     "@koa/cors": "5.0.0",

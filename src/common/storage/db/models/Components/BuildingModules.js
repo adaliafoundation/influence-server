@@ -12,13 +12,12 @@ const create = (name, fields, keys) => {
 module.exports = {
   BuildingModulesComponent: create('BuildingModules', { version: Number, nonce: String }, ['entity.uuid']),
   BuildingModuleComponent: create('BuildingModule', {
-    slot: Number, moduleType: Number, recipeVersion: Number, virtual: Boolean
+    slot: Number, moduleType: Number, virtual: Boolean
   }, ['entity.uuid', 'slot']),
   ModuleInstallationComponent: create('ModuleInstallation', {
     operationId: String,
     slot: Number,
     moduleType: Number,
-    recipeVersion: Number,
     finishTime: Number,
     arrivalTime: Number,
     asteroid: Number,
