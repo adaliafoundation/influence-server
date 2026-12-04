@@ -1,3 +1,6 @@
+const PendingFood = require('../../types/pending_food');
+const InventoryLogistics = require('../../types/inventory_logistics');
+const LogisticsProduct = require('../../types/logistics_product');
 const Crew = require('../../types/crew');
 const entity = require('../../types/entity');
 const Location = require('../../types/location');
@@ -16,7 +19,10 @@ const schema = {
       label: entity.properties.label,
       uuid: entity.properties.uuid,
       Crew,
+      PendingFood,
       Location,
+      InventoryLogistics: { type: 'nested', ...InventoryLogistics },
+      LogisticsProducts: { type: 'nested', ...LogisticsProduct },
       Inventories: {
         type: 'nested',
         ...Inventory

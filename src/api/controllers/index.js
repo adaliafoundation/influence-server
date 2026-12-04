@@ -1,3 +1,4 @@
+const prospecting = require('./prospecting');
 const missions = require('./missions');
 const activity = require('./activity');
 const annotations = require('./annotations');
@@ -27,6 +28,7 @@ const stripe = require('./stripe');
 const users = require('./users');
 
 module.exports = {
+  prospecting,
   missions,
   activity,
   annotations,

@@ -26,6 +26,7 @@ class Handler extends BaseHandler {
       component: 'Order',
       event: this.eventDoc,
       data,
+      preserveEventFields: [{ field: 'accountingVersion', eventField: 'accountingEvent' }],
       replace: true
     });
 

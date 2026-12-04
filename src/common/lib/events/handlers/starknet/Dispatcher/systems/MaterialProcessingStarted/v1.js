@@ -23,7 +23,7 @@ class Handler extends StarknetBaseHandler {
   ];
 
   async processEvent() {
-    const { processor, origin, destination, callerCrew, caller } = this.eventDoc.returnValues;
+    const { processor, origin, sources, destination, callerCrew, caller } = this.eventDoc.returnValues;
     const data = {};
 
     const results = await Promise.allSettled([
@@ -39,7 +39,7 @@ class Handler extends StarknetBaseHandler {
     const activityResult = await ActivityService.findOrCreateOne({
       addresses: [caller],
       data,
-      entities: [processor, origin, destination, callerCrew],
+      entities: [processor, ...(sources ? sources.map(source => source.inventory) : [origin]), destination, callerCrew],
       event: this.eventDoc,
       hashKeys: Handler.hashKeys,
       unresolvedFor: [callerCrew]

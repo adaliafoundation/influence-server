@@ -4,7 +4,8 @@ const {
   CrewmateService,
   CrewService,
   EntityService,
-  LocationComponentService } = require('@common/services');
+  LocationComponentService,
+  ResolvableEventNotificationService } = require('@common/services');
 const StarknetBaseHandler = require('../../Handler');
 const { extractInventories } = require('../../utils');
 
@@ -47,10 +48,14 @@ class Handler extends StarknetBaseHandler {
       event: this.eventDoc
     });
 
+    for (const name of ['DeliveryPackaged', 'DeliverySent']) {
+      await ResolvableEventNotificationService.resolveStartActivity(
+        name,
+        this.eventDoc,
+        ['name', 'returnValues.delivery.id']
+      );
+    }
     if (activityResult?.created === 0) return;
-
-    // resolve the DeliveryPackaged activity
-    await ActivityService.resolveStartActivity('DeliveryPackaged', this.eventDoc, ['name', 'returnValues.delivery.id']);
 
     // add WS messages
     this.addCrewRoomMessage(callerCrew);

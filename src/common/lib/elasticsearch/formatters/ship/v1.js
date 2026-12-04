@@ -6,6 +6,8 @@ const components = [
   'ContractPolicy',
   'Control',
   'Inventory',
+  'InventoryLogistics',
+  'LogisticsProduct',
   'Location',
   'Name',
   'Nft',

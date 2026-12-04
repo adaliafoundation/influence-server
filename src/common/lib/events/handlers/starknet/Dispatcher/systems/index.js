@@ -1,3 +1,9 @@
+const buildingModules = require('./BuildingModules');
+const ShipAssemblyStartedV2 = require('./ShipAssemblyStarted/v2');
+const MaterialProcessingStartedV2 = require('./MaterialProcessingStarted/v2');
+const DeliveryReturnStarted = require('./DeliveryReturnStarted');
+const prospecting = require('./Prospecting');
+const ResourceExtractionStartedV1 = require('./ResourceExtractionStartedV1');
 const missionLifecycle = require('./MissionLifecycle');
 const AddedToWhitelist = require('./AddedToWhitelist/v0');
 const AddedToWhitelistV1 = require('./AddedToWhitelist/v1');
@@ -105,6 +111,12 @@ const TransitFinished = require('./TransitFinished');
 const TransitStarted = require('./TransitStarted');
 
 module.exports = {
+  ...buildingModules,
+  ShipAssemblyStartedV2,
+  MaterialProcessingStartedV2,
+  DeliveryReturnStarted,
+  ...prospecting,
+  ResourceExtractionStartedV1,
   ...missionLifecycle,
   AddedToWhitelist,
   AddedToWhitelistV1,

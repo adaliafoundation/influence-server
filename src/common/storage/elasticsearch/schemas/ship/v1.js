@@ -1,3 +1,5 @@
+const InventoryLogistics = require('../../types/inventory_logistics');
+const LogisticsProduct = require('../../types/logistics_product');
 const ContractAgreement = require('../../types/contract_agreement');
 const ContractPolicy = require('../../types/contract_policy');
 const Control = require('../../types/control');
@@ -32,6 +34,8 @@ const schema = {
         ...ContractPolicy
       },
       Control,
+      InventoryLogistics: { type: 'nested', ...InventoryLogistics },
+      LogisticsProducts: { type: 'nested', ...LogisticsProduct },
       Inventories: {
         type: 'nested',
         ...Inventory

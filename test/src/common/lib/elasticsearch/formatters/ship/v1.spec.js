@@ -28,6 +28,8 @@ describe('Ship formatter (v1)', function () {
           ContractPolicies: [],
           Control: null,
           Inventories: [],
+          InventoryLogistics: [],
+          LogisticsProducts: [],
           Location: null,
           Name: null,
           Nft: null,

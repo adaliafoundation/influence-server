@@ -1,3 +1,5 @@
+const InventoryLogistics = require('../../types/inventory_logistics');
+const LogisticsProduct = require('../../types/logistics_product');
 const Building = require('../../types/building');
 const ContractAgreement = require('../../types/contract_agreement');
 const ContractPolicy = require('../../types/contract_policy');
@@ -28,6 +30,14 @@ const schema = {
       label: entity.properties.label,
       uuid: entity.properties.uuid,
       Building,
+      BuildingModules: { properties: { version: { type: 'long' }, nonce: { type: 'keyword' } } },
+      InstalledModules: { type: 'nested', properties: {
+        slot: { type: 'long' }, moduleType: { type: 'long' }, virtual: { type: 'boolean' }
+      } },
+      ModuleInstallation: { properties: {
+        operationId: { type: 'keyword' }, slot: { type: 'long' }, moduleType: { type: 'long' },
+        finishTime: { type: 'long' }, arrivalTime: { type: 'long' }, asteroid: { type: 'long' }, lot: { type: 'long' }
+      } },
       ContractAgreements: {
         type: 'nested',
         ...ContractAgreement
@@ -44,6 +54,10 @@ const schema = {
       },
       Exchange,
       Extractor,
+      Extractors: { properties: { accountingVersion: { type: 'byte' } } },
+      ExtractorSlots: { properties: { count: { type: 'integer' } } },
+      InventoryLogistics: { type: 'nested', ...InventoryLogistics },
+      LogisticsProducts: { type: 'nested', ...LogisticsProduct },
       Inventories: {
         type: 'nested',
         ...Inventory

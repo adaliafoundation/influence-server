@@ -11,7 +11,8 @@ class Handler extends StarknetBaseHandler {
   async processEvent() {
     const { returnValues: data } = this.eventDoc;
     await ConstantService.updateOrCreateFromEvent({ event: this.eventDoc, data });
-    if (['STARTER_MISSION_CAMPAIGN', 'STARTER_MISSION_CUTOFF', 'COLONIZATION_CAMPAIGN'].includes(data.name)) {
+    if (['STARTER_MISSION_CAMPAIGN', 'STARTER_MISSION_CUTOFF', 'COLONIZATION_CAMPAIGN',
+      'INVENTORY_V2_ENABLED', 'INVENTORY_V2_DELIVERY_CUTOVER', 'PROSPECTING_ENABLED'].includes(data.name)) {
       this.messages.push({});
     }
   }

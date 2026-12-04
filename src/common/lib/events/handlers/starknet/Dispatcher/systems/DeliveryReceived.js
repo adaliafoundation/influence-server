@@ -4,7 +4,8 @@ const {
   CrewmateService,
   CrewService,
   EntityService,
-  LocationComponentService
+  LocationComponentService,
+  ResolvableEventNotificationService
 } = require('@common/services');
 const StarknetBaseHandler = require('../../Handler');
 const { extractInventories } = require('../../utils');
@@ -41,7 +42,13 @@ class Handler extends StarknetBaseHandler {
     });
 
     // Retry resolution even if the completion activity was created on a previous attempt.
-    await ActivityService.resolveStartActivity('DeliverySent', this.eventDoc, ['name', 'returnValues.delivery.id']);
+    for (const name of ['DeliverySent', 'DeliveryReturnStarted']) {
+      await ResolvableEventNotificationService.resolveStartActivity(
+        name,
+        this.eventDoc,
+        ['name', 'returnValues.delivery.id']
+      );
+    }
 
     if (activityResult?.created === 0) return;
 

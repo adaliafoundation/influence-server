@@ -6,6 +6,8 @@ const { Address } = require('../../helpers');
 
 const schema = new Schema([
   ChainComponent, {
+    accountingVersion: { type: Number, enum: [2] },
+    accountingEvent: { type: Schema.Types.ObjectId, ref: 'Event', select: false },
     amount: { type: Number },
     crew: { type: EntitySchema, set: EntityHelper.toEntity },
     initialAmount: { type: Number }, // non-original component data

@@ -1,3 +1,6 @@
+const buildingModules = require('./BuildingModules');
+const prospecting = require('./Prospecting');
+const inventoryLogistics = require('./InventoryLogistics');
 const MissionComponent = require('./Mission');
 const AsteroidProofComponent = require('./AsteroidProof');
 const AsteroidRewardComponent = require('./AsteroidReward');
@@ -41,6 +44,9 @@ const WhitelistAgreementComponent = require('./Agreements/Whitelist');
 const WhitelistAccountAgreementComponent = require('./Agreements/WhitelistAccount');
 
 module.exports = {
+  ...buildingModules,
+  ...prospecting,
+  ...inventoryLogistics,
   MissionComponent,
   AsteroidProofComponent,
   AsteroidRewardComponent,

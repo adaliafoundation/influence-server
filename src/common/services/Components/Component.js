@@ -59,9 +59,14 @@ class ComponentService {
    * @param {MongooseModel} model
    * @param {Object} data
    *
+   * @param {Array<{field: String, eventField: String}>} preserveEventFields
+   * Event-derived metadata retained on full replacement while its provenance remains canonical.
+   *
    * @returns MongoUpdateResult
    */
-  static async updateOrCreateFromEvent({ event, component, filter, model, data, replace = true }) {
+  static async updateOrCreateFromEvent({
+    event, component, filter, model, data, replace = true, preserveEventFields = []
+  }) {
     if (!model && !component) throw new Error('Either model or component must be provided');
     if ((!event?._id && !event?.id) || !event?.timestamp) throw new Error('Missing or invalid event');
 
@@ -78,7 +83,9 @@ class ComponentService {
     if (!doc.uniquePath && !filter) throw new Error('Missing filter or doc.uniquePath()');
     const _filter = filter || doc.uniquePath();
 
-    const existing = await _model.findOne(_filter).populate({ path: 'virtuals.event', strictPopulate: false });
+    const existing = await _model.findOne(_filter)
+      .select(preserveEventFields.map(({ eventField }) => `+${eventField}`).join(' '))
+      .populate({ path: 'virtuals.event', strictPopulate: false });
     let updated = false;
     let created = false;
     const oldDoc = (existing) ? existing.toObject() : null;
@@ -120,8 +127,18 @@ class ComponentService {
     // if we have an existing document and the event is newer, update it
     updated = true;
 
+    const retained = {};
+    for (const { field, eventField } of preserveEventFields) {
+      if (existing?.[eventField] && await mongoose.model('Event').exists({
+        _id: existing[eventField], removed: { $ne: true }
+      })) {
+        retained[field] = existing[field];
+        retained[eventField] = existing[eventField];
+      }
+    }
+
     if (existing && replace) {
-      existing.overwrite({ ...data, event: { id: (event._id || event.id), timestamp: event.timestamp } });
+      existing.overwrite({ ...data, ...retained, event: { id: (event._id || event.id), timestamp: event.timestamp } });
       await existing.save();
     } else if (existing) { // just update with passed in data
       existing.set('event', { id: (event._id || event.id), timestamp: event.timestamp });
